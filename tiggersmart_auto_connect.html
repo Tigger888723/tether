@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiggerSmart Auto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #f1f5f9;
+        }
+        
+        .container { 
+            max-width: 480px; 
+            margin: 0 auto; 
+        }
+        
+        /* HEADER */
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 { 
+            font-size: 28px; 
+            font-weight: 800; 
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header .subtitle { 
+            font-size: 14px; 
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        /* STATUS BADGE */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: all 0.3s;
+        }
+        
+        .status-badge.searching {
+            background: rgba(251, 191, 36, 0.15);
+            border: 1.5px solid rgba(251, 191, 36, 0.4);
+            color: #fbbf24;
+        }
+        
+        .status-badge.connected {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1.5px solid rgba(34, 197, 94, 0.4);
+            color: #22c55e;
+        }
+        
+        .status-badge.disconnected {
+            background: rgba(148, 163, 184, 0.15);
+            border: 1.5px solid rgba(148, 163, 184, 0.4);
+            color: #94a3b8;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* CARDS */
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* MAIN STATUS */
+        .main-status {
+            text-align: center;
+            padding: 32px 24px;
+        }
+        
+        .main-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.4));
+        }
+        
+        .main-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .main-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        /* BATTERY SECTION */
+        .battery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .battery-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+        
+        .sync-icon {
+            font-size: 14px;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .battery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .battery-item {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            padding: 20px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .battery-item:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .battery-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .battery-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .battery-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        
+        .battery-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .battery-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .battery-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .battery-bar-fill.high {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+        
+        .battery-bar-fill.medium {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+        }
+        
+        .battery-bar-fill.low {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+        
+        /* CONTROL SECTION */
+        .control-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #f1f5f9;
+        }
+        
+        .preset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .preset-btn {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1.5px solid rgba(148, 163, 184, 0.2);
+            color: #f1f5f9;
+            padding: 20px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .preset-btn:hover {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .preset-btn:active {
+            transform: translateY(0);
+        }
+        
+        .preset-btn small {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .custom-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1.5px solid rgba(148, 163, 184, 0.2);
+            color: #f1f5f9;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        
+        .custom-input:focus {
+            outline: none;
+            border-color: rgba(6, 182, 212, 0.5);
+            background: rgba(15, 23, 42, 0.7);
+        }
+        
+        .custom-input::placeholder {
+            color: #64748b;
+        }
+        
+        .btn-send {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3);
+        }
+        
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.4);
+        }
+        
+        .btn-send:active {
+            transform: translateY(0);
+        }
+        
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* DISCONNECT BUTTON */
+        .btn-disconnect {
+            width: 100%;
+            padding: 14px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1.5px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            color: #f87171;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 12px;
+        }
+        
+        .btn-disconnect:hover {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+        
+        /* DEBUG TOGGLE */
+        .debug-toggle {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1.5px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .debug-toggle:hover {
+            border-color: rgba(148, 163, 184, 0.4);
+            background: rgba(148, 163, 184, 0.05);
+        }
+        
+        /* DEBUG SECTION */
+        .debug-section {
+            display: none;
+            margin-top: 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .debug-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .debug-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-clear {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .btn-clear:hover {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+        }
+        
+        .log-container {
+            height: 180px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+        
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .log-container::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 3px;
+        }
+        
+        .log-container::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 3px;
+        }
+        
+        .log-item {
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.4);
+            border-left: 2px solid transparent;
+        }
+        
+        .log-item.success {
+            color: #22c55e;
+            border-left-color: #22c55e;
+        }
+        
+        .log-item.error {
+            color: #ef4444;
+            border-left-color: #ef4444;
+        }
+        
+        .log-item.info {
+            color: #06b6d4;
+            border-left-color: #06b6d4;
+        }
+        
+        .log-item.default {
+            color: #94a3b8;
+        }
+        
+        /* HIDDEN STATE */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            padding: 20px;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo">💨</div>
+            <h1>TiggerSmart</h1>
+            <div class="subtitle">Auto-Connect System</div>
+            <div class="status-badge searching" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText">กำลังค้นหา...</span>
+            </div>
+        </div>
+        
+        <!-- MAIN STATUS CARD -->
+        <div class="card main-status">
+            <div class="main-icon" id="mainIcon">🔍</div>
+            <div class="main-title" id="mainTitle">กำลังค้นหาอุปกรณ์</div>
+            <div class="main-subtitle" id="mainSubtitle">ระบบกำลังค้นหา TiggerSmart อัตโนมัติ</div>
+        </div>
+        
+        <!-- BATTERY CARD -->
+        <div class="card hidden" id="batteryCard">
+            <div class="battery-header">
+                <h3>สถานะแบตเตอรี่</h3>
+                <span class="sync-icon">🔄</span>
+            </div>
+            <div class="battery-grid">
+                <div class="battery-item">
+                    <span class="battery-icon">🔋</span>
+                    <div class="battery-label">เครื่องทำควัน</div>
+                    <div class="battery-value" id="masterBat">--</div>
+                    <div class="battery-bar-container">
+                        <div class="battery-bar-fill high" id="masterBar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="battery-item">
+                    <span class="battery-icon">🎮</span>
+                    <div class="battery-label">รีโมท</div>
+                    <div class="battery-value" id="childBat">--</div>
+                    <div class="battery-bar-container">
+                        <div class="battery-bar-fill high" id="childBar" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONTROL CARD -->
+        <div class="card hidden" id="controlCard">
+            <div class="control-header">💨 ควบคุมการทำควัน</div>
+            <div class="preset-grid">
+                <button class="preset-btn" onclick="sendCmd('off 2 on 3 done 5')">
+                    💨 Short
+                    <small>2s รอ / 3s ควัน</small>
+                </button>
+                <button class="preset-btn" onclick="sendCmd('off 5 on 5 done 10')">
+                    💨💨 Normal
+                    <small>5s รอ / 5s ควัน</small>
+                </button>
+                <button class="preset-btn" onclick="sendCmd('off 3 on 7 done 10')">
+                    💨💨💨 Long
+                    <small>3s รอ / 7s ควัน</small>
+                </button>
+                <button class="preset-btn" onclick="sendCmd('off 2 on 3 off 2 on 3 done 10')">
+                    💨 Double
+                    <small>ควัน 2 ครั้ง</small>
+                </button>
+            </div>
+            <input 
+                type="text" 
+                class="custom-input" 
+                id="customCmd" 
+                placeholder="คำสั่งแบบกำหนดเอง... เช่น off 10 on 5 done 15"
+            >
+            <button class="btn-send" onclick="sendCustom()">📤 ส่งคำสั่ง</button>
+        </div>
+        
+        <!-- DISCONNECT BUTTON -->
+        <button class="btn-disconnect hidden" id="disconnectBtn" onclick="manualDisconnect()">
+            ❌ ยกเลิกการเชื่อมต่อ
+        </button>
+        
+        <!-- DEBUG TOGGLE -->
+        <button class="debug-toggle" onclick="toggleDebug()">
+            🛠️ เปิด/ปิด Debug Logs
+        </button>
+        
+        <!-- DEBUG SECTION -->
+        <div class="debug-section" id="debugSection">
+            <div class="debug-header">
+                <div class="debug-title">System Logs</div>
+                <button class="btn-clear" onclick="clearLogs()">Clear</button>
+            </div>
+            <div class="log-container" id="logContainer"></div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            Auto-Connect v2.0 • TiggerSmart System
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIG
+        // ============================================
+        const CONFIG = {
+            SERVICE_UUID: '6e400001-b5a3-f393-e0a9-e50e24dcca9e',
+            CHAR_WRITE: '6e400002-b5a3-f393-e0a9-e50e24dcca9e',
+            CHAR_NOTIFY: '6e400003-b5a3-f393-e0a9-e50e24dcca9e',
+            DEVICE_NAME: 'TiggerSmart',
+            AUTO_RECONNECT: true,
+            RECONNECT_DELAY: 2000, // 2 วินาที
+            SCAN_RETRY_DELAY: 3000 // 3 วินาที
+        };
+
+        // ============================================
+        // STATE
+        // ============================================
+        let state = {
+            isAppMode: false,
+            isConnected: false,
+            isScanning: false,
+            device: null,
+            server: null,
+            writeChar: null,
+            notifyChar: null,
+            autoReconnectEnabled: true
+        };
+
+        // ============================================
+        // UI ELEMENTS
+        // ============================================
+        const ui = {
+            statusBadge: document.getElementById('statusBadge'),
+            statusText: document.getElementById('statusText'),
+            mainIcon: document.getElementById('mainIcon'),
+            mainTitle: document.getElementById('mainTitle'),
+            mainSubtitle: document.getElementById('mainSubtitle'),
+            batteryCard: document.getElementById('batteryCard'),
+            controlCard: document.getElementById('controlCard'),
+            disconnectBtn: document.getElementById('disconnectBtn'),
+            debugSection: document.getElementById('debugSection'),
+            logContainer: document.getElementById('logContainer')
+        };
+
+        // ============================================
+        // INIT - AUTO START
+        // ============================================
+        window.addEventListener('load', async () => {
+            // ตรวจสอบโหมด
+            if (window.FlutterBridge) {
+                state.isAppMode = true;
+                addLog('📱 ระบบ: APP MODE (Flutter)', 'success');
+            } else if (navigator.bluetooth) {
+                state.isAppMode = false;
+                addLog('💻 ระบบ: WEB MODE (Browser)', 'success');
+            } else {
+                addLog('❌ เบราว์เซอร์ไม่รองรับ Bluetooth', 'error');
+                updateStatus('error', 'ไม่รองรับ', 'เบราว์เซอร์นี้ไม่รองรับ Bluetooth');
+                return;
+            }
+            
+            // เริ่ม Auto-Connect
+            addLog('🚀 เริ่มระบบ Auto-Connect...', 'info');
+            await autoConnect();
+        });
+
+        // ============================================
+        // AUTO CONNECT
+        // ============================================
+        async function autoConnect() {
+            if (state.isConnected || state.isScanning) return;
+            
+            state.isScanning = true;
+            updateStatus('searching', 'กำลังค้นหา...', 'ระบบกำลังค้นหา TiggerSmart อัตโนมัติ');
+            
+            if (state.isAppMode) {
+                // APP Mode - ใช้ Flutter
+                addLog('📱 ส่งคำสั่ง CONNECT ไปยัง Flutter...', 'info');
+                sendToApp('CONNECT');
+            } else {
+                // WEB Mode - ใช้ Web Bluetooth
+                try {
+                    addLog('🔍 เริ่มค้นหาอุปกรณ์...', 'info');
+                    
+                    state.device = await navigator.bluetooth.requestDevice({
+                        filters: [{ name: CONFIG.DEVICE_NAME }],
+                        optionalServices: [CONFIG.SERVICE_UUID]
+                    });
+                    
+                    addLog(`✅ พบอุปกรณ์: ${state.device.name}`, 'success');
+                    
+                    // เชื่อมต่อ
+                    await connectToDevice();
+                    
+                } catch (error) {
+                    state.isScanning = false;
+                    
+                    if (error.name === 'NotFoundError') {
+                        addLog('⚠️ ไม่พบอุปกรณ์ TiggerSmart', 'error');
+                        updateStatus('disconnected', 'ไม่พบอุปกรณ์', 'กรุณาเปิดอุปกรณ์ TiggerSmart');
+                        
+                        // ลองใหม่อีกครั้ง
+                        if (state.autoReconnectEnabled) {
+                            addLog(`🔄 ลองค้นหาใหม่ใน ${CONFIG.SCAN_RETRY_DELAY/1000} วินาที...`, 'info');
+                            setTimeout(autoConnect, CONFIG.SCAN_RETRY_DELAY);
+                        }
+                    } else {
+                        addLog(`❌ Error: ${error.message}`, 'error');
+                        updateStatus('disconnected', 'เกิดข้อผิดพลาด', error.message);
+                    }
+                }
+            }
+        }
+
+        // ============================================
+        // CONNECT TO DEVICE (WEB MODE)
+        // ============================================
+        async function connectToDevice() {
+            try {
+                updateStatus('searching', 'กำลังเชื่อมต่อ...', 'กำลังเชื่อมต่อกับอุปกรณ์...');
+                addLog('⚡ กำลังเชื่อมต่อ GATT Server...', 'info');
+                
+                // Event listener สำหรับ disconnect
+                state.device.addEventListener('gattserverdisconnected', onDeviceDisconnected);
+                
+                // Connect
+                state.server = await state.device.gatt.connect();
+                addLog('✅ เชื่อมต่อ GATT Server สำเร็จ', 'success');
+                
+                // Get service
+                const service = await state.server.getPrimaryService(CONFIG.SERVICE_UUID);
+                addLog('✅ พบ Service', 'success');
+                
+                // Get characteristics
+                state.writeChar = await service.getCharacteristic(CONFIG.CHAR_WRITE);
+                state.notifyChar = await service.getCharacteristic(CONFIG.CHAR_NOTIFY);
+                addLog('✅ พบ Characteristics', 'success');
+                
+                // Start notifications
+                await state.notifyChar.startNotifications();
+                state.notifyChar.addEventListener('characteristicvaluechanged', onDataReceived);
+                addLog('✅ เริ่มรับข้อมูลแบบ Real-time', 'success');
+                
+                // เชื่อมต่อสำเร็จ
+                state.isConnected = true;
+                state.isScanning = false;
+                updateStatus('connected', 'เชื่อมต่อแล้ว', 'ระบบพร้อมใช้งาน');
+                showControls();
+                
+                addLog('🎉 เชื่อมต่อสำเร็จ!', 'success');
+                
+            } catch (error) {
+                addLog(`❌ เชื่อมต่อล้มเหลว: ${error.message}`, 'error');
+                state.isScanning = false;
+                updateStatus('disconnected', 'เชื่อมต่อล้มเหลว', error.message);
+            }
+        }
+
+        // ============================================
+        // DISCONNECT HANDLER
+        // ============================================
+        function onDeviceDisconnected() {
+            addLog('⚠️ อุปกรณ์ตัดการเชื่อมต่อ', 'error');
+            state.isConnected = false;
+            updateStatus('disconnected', 'ตัดการเชื่อมต่อ', 'อุปกรณ์ไม่พร้อมใช้งาน');
+            hideControls();
+            
+            // Auto-reconnect
+            if (state.autoReconnectEnabled && CONFIG.AUTO_RECONNECT) {
+                addLog(`🔄 ลองเชื่อมต่อใหม่ใน ${CONFIG.RECONNECT_DELAY/1000} วินาที...`, 'info');
+                setTimeout(() => {
+                    if (!state.isConnected) {
+                        reconnect();
+                    }
+                }, CONFIG.RECONNECT_DELAY);
+            }
+        }
+
+        // ============================================
+        // RECONNECT
+        // ============================================
+        async function reconnect() {
+            if (state.isConnected || state.isScanning) return;
+            
+            addLog('🔄 กำลังพยายามเชื่อมต่อใหม่...', 'info');
+            
+            if (state.device && state.device.gatt) {
+                try {
+                    await connectToDevice();
+                } catch (error) {
+                    addLog('❌ เชื่อมต่อใหม่ล้มเหลว', 'error');
+                    // ลองใหม่อีกครั้ง
+                    setTimeout(reconnect, CONFIG.RECONNECT_DELAY);
+                }
+            } else {
+                // ไม่มี device ให้ scan ใหม่
+                await autoConnect();
+            }
+        }
+
+        // ============================================
+        // MANUAL DISCONNECT
+        // ============================================
+        function manualDisconnect() {
+            addLog('🔌 ผู้ใช้ยกเลิกการเชื่อมต่อ', 'info');
+            state.autoReconnectEnabled = false; // ปิด auto-reconnect
+            
+            if (state.isAppMode) {
+                sendToApp('DISCONNECT');
+            } else {
+                if (state.device && state.device.gatt.connected) {
+                    state.device.gatt.disconnect();
+                }
+            }
+            
+            updateStatus('disconnected', 'ยกเลิกแล้ว', 'กดรีเฟรชหน้าเพื่อเชื่อมต่อใหม่');
+            hideControls();
+        }
+
+        // ============================================
+        // DATA RECEIVED
+        // ============================================
+        function onDataReceived(event) {
+            const data = new Uint8Array(event.target.value.buffer);
+            const text = new TextDecoder().decode(data);
+            
+            addLog(`📥 รับข้อมูล: ${text}`, 'default');
+            parseData(text);
+        }
+
+        // ============================================
+        // PARSE DATA
+        // ============================================
+        function parseData(str) {
+            // แบตเตอรี่ Master
+            const master = str.match(/Smoke\(MASTER\):\s*(\d+)%/);
+            if (master) {
+                updateBattery('master', parseInt(master[1]));
+            }
+            
+            // แบตเตอรี่ Child
+            const child = str.match(/Remote\(CHILD\):\s*(\d+)%/);
+            if (child) {
+                updateBattery('child', parseInt(child[1]));
+            }
+        }
+
+        // ============================================
+        // UPDATE BATTERY
+        // ============================================
+        function updateBattery(type, percent) {
+            const valueEl = document.getElementById(type === 'master' ? 'masterBat' : 'childBat');
+            const barEl = document.getElementById(type === 'master' ? 'masterBar' : 'childBar');
+            
+            valueEl.textContent = percent + '%';
+            barEl.style.width = percent + '%';
+            
+            // เปลี่ยนสี
+            barEl.className = 'battery-bar-fill';
+            if (percent > 50) {
+                barEl.classList.add('high');
+            } else if (percent > 20) {
+                barEl.classList.add('medium');
+            } else {
+                barEl.classList.add('low');
+            }
+            
+            addLog(`🔋 ${type === 'master' ? 'เครื่องทำควัน' : 'รีโมท'}: ${percent}%`, 'success');
+        }
+
+        // ============================================
+        // SEND COMMAND
+        // ============================================
+        function sendCmd(cmd) {
+            if (!state.isConnected) {
+                addLog('⚠️ ยังไม่ได้เชื่อมต่อ!', 'error');
+                return;
+            }
+            
+            addLog(`📤 ส่งคำสั่ง: ${cmd}`, 'info');
+            
+            if (state.isAppMode) {
+                sendToApp('WRITE', { data: cmd });
+            } else {
+                if (state.writeChar) {
+                    const encoder = new TextEncoder();
+                    state.writeChar.writeValue(encoder.encode(cmd))
+                        .then(() => addLog('✅ ส่งคำสั่งสำเร็จ', 'success'))
+                        .catch(e => addLog(`❌ ส่งล้มเหลว: ${e}`, 'error'));
+                }
+            }
+        }
+
+        function sendCustom() {
+            const input = document.getElementById('customCmd');
+            const cmd = input.value.trim();
+            
+            if (cmd) {
+                sendCmd(cmd);
+                input.value = '';
+            }
+        }
+
+        // ============================================
+        // APP MODE - FLUTTER BRIDGE
+        // ============================================
+        function sendToApp(action, payload = {}) {
+            if (window.FlutterBridge) {
+                const msg = JSON.stringify({ action, payload });
+                window.FlutterBridge.postMessage(msg);
+            }
+        }
+
+        function receiveDataFromApp(jsonStr) {
+            try {
+                const data = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+                
+                switch(data.type) {
+                    case 'STATUS':
+                        handleAppStatus(data.content);
+                        break;
+                    case 'NOTIFICATION':
+                        parseData(data.content);
+                        break;
+                    case 'ERROR':
+                        addLog(`❌ APP: ${data.content}`, 'error');
+                        break;
+                }
+            } catch(e) {
+                addLog(`❌ JSON Error: ${e.message}`, 'error');
+            }
+        }
+
+        function handleAppStatus(status) {
+            addLog(`📱 APP Status: ${status}`, 'info');
+            
+            if (status === 'CONNECTED') {
+                state.isConnected = true;
+                state.isScanning = false;
+                updateStatus('connected', 'เชื่อมต่อแล้ว', 'ระบบพร้อมใช้งาน');
+                showControls();
+            } else if (status === 'DISCONNECTED') {
+                state.isConnected = false;
+                updateStatus('disconnected', 'ตัดการเชื่อมต่อ', 'กำลังลองเชื่อมต่อใหม่...');
+                hideControls();
+                
+                // Auto-reconnect
+                if (state.autoReconnectEnabled && CONFIG.AUTO_RECONNECT) {
+                    setTimeout(() => {
+                        if (!state.isConnected) {
+                            sendToApp('CONNECT');
+                        }
+                    }, CONFIG.RECONNECT_DELAY);
+                }
+            } else if (status === 'SCANNING') {
+                updateStatus('searching', 'กำลังค้นหา...', 'ระบบกำลังค้นหา TiggerSmart');
+            }
+        }
+
+        // ============================================
+        // UI UPDATES
+        // ============================================
+        function updateStatus(type, title, subtitle) {
+            // Badge
+            ui.statusBadge.className = `status-badge ${type}`;
+            ui.statusText.textContent = title;
+            
+            // Main icon
+            const icons = {
+                searching: '🔍',
+                connected: '✅',
+                disconnected: '📡',
+                error: '❌'
+            };
+            ui.mainIcon.textContent = icons[type] || '📡';
+            
+            // Main text
+            ui.mainTitle.textContent = title;
+            ui.mainSubtitle.textContent = subtitle;
+        }
+
+        function showControls() {
+            ui.batteryCard.classList.remove('hidden');
+            ui.controlCard.classList.remove('hidden');
+            ui.disconnectBtn.classList.remove('hidden');
+        }
+
+        function hideControls() {
+            ui.batteryCard.classList.add('hidden');
+            ui.controlCard.classList.add('hidden');
+            ui.disconnectBtn.classList.add('hidden');
+        }
+
+        // ============================================
+        // DEBUG
+        // ============================================
+        function toggleDebug() {
+            if (ui.debugSection.style.display === 'block') {
+                ui.debugSection.style.display = 'none';
+            } else {
+                ui.debugSection.style.display = 'block';
+            }
+        }
+
+        function clearLogs() {
+            ui.logContainer.innerHTML = '';
+        }
+
+        function addLog(msg, type = 'default') {
+            const item = document.createElement('div');
+            item.className = `log-item ${type}`;
+            
+            const time = new Date().toLocaleTimeString('th-TH');
+            item.textContent = `[${time}] ${msg}`;
+            
+            ui.logContainer.insertBefore(item, ui.logContainer.firstChild);
+            
+            // จำกัดจำนวน log
+            while (ui.logContainer.children.length > 50) {
+                ui.logContainer.removeChild(ui.logContainer.lastChild);
+            }
+            
+            console.log(`[${time}] ${msg}`);
+        }
+    </script>
+</body>
+</html>
